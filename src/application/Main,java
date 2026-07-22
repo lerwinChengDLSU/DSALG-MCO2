@@ -1,0 +1,238 @@
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.ArrayList;
+import java.util.Scanner;
+
+
+public class Main {
+
+    static Tile[][] maze;
+    static int playerRow;
+    static int playerCol;
+
+    // chagnes palyerRow and playerCol for testing
+    static void move(char direction) {
+        int targetRow = playerRow;
+        int targetCol = playerCol;
+
+  
+        switch (Character.toLowerCase(direction)) {
+            case 'w': targetRow--; break; // Up
+            case 's': targetRow++; break; // Down
+            case 'a': targetCol--; break; // Left
+            case 'd': targetCol++; break; // Right
+            default: 
+                System.out.println("Invalid key! Use W, A, S, or D.");
+                return;
+        }
+
+        if (maze[targetRow][targetCol].isPassable()) {
+             
+            
+            // maze[playerRow][playerCol].setVisited(true);
+            
+            // update player position
+            playerRow = targetRow;
+            playerCol = targetCol;
+            
+            System.out.println("Moved successfully!");
+            
+            // checks if player found the cheese
+            if (maze[playerRow][playerCol].isCheese()) {
+                System.out.println("CHEESE FOUND");
+            }
+                
+        } else {
+            System.out.println("YOU HIT A WALL");
+            Scanner scanner = new Scanner(System.in); 
+            move(scanner.next().charAt(0));
+        }
+        return;
+    }
+
+    // prints the maze
+    static void printMaze(){
+        for (int i = 0; i < maze.length; i++) {
+            for (int j = 0; j < maze[0].length; j++) {
+                if (i == playerRow && j == playerCol) {
+                    System.out.print('P'); // Print 'P' for Player position
+                } else {
+                    System.out.print(maze[i][j].getChar());
+                }
+
+            }
+            System.out.println();
+        }
+    }
+
+    static void BFS() {
+
+        // reset all tiles to unvisited 
+        // for (int i = 0; i < maze.length; i++) {
+        //     for (int j = 0; j < maze[0].length; j++) {
+        //         maze[i][j].setVisited(false);
+        //     }
+        // }
+
+        Queue<Position> queue = new Queue<>(maze.length * maze[0].length);
+
+        // to reconstruct path
+        // Position[child] = parent position
+        Position[][] parent = new Position[maze.length][maze[0].length];
+
+        // up down left right
+        int[] dY = {-1, 1, 0, 0};
+        int[] dX = {0, 0, -1, 1};
+
+        // start from player's position
+        queue.enqueue(new Position(playerRow, playerCol));
+        maze[playerRow][playerCol].setVisited(true);
+
+        while (!queue.queueEmpty()) {
+
+            Position current = queue.dequeue();
+
+            // check for cheese
+            if (maze[current.row][current.col].isCheese()) {
+
+                System.out.println("Cheese found!");
+
+                // Show shortest path
+
+                ArrayList<Position> path = new ArrayList<>();
+
+                Position p = current;
+
+                while (p != null) {
+                    path.add(p);
+                    p = parent[p.row][p.col];
+                }
+
+                System.out.println("PATH TO CHEESE \n--------------------------------------");
+                for (int i = path.size() - 1; i >= 0; i--) {
+
+                    Position pos = path.get(i);
+
+                    playerRow = pos.row;
+                    playerCol = pos.col;
+                    // show maze
+                    // printMaze();
+
+                }
+                // TODO: tanggaling tong return bawal
+                return; 
+            }
+
+            // explore four possible movements
+            for (int i = 0; i < 4; i++) {
+
+                int newRow = current.row + dY[i];
+                int newCol = current.col + dX[i];
+
+                // check if passable and not visited
+                if (maze[newRow][newCol].isPassable() && !maze[newRow][newCol].isVisited()) {
+
+                    maze[newRow][newCol].setVisited(true);
+
+                    parent[newRow][newCol] = current;
+
+                    queue.enqueue(new Position(newRow, newCol));
+
+                    playerRow = newRow;
+
+
+                    playerCol = newCol;
+                    
+                }
+                
+            }
+        }
+
+        System.out.println("No path to the cheese.");
+    }
+
+    public static void main(String[] args) {
+
+        try {
+            Scanner file = new Scanner(new File("maze.txt"));
+            Scanner scanner = new Scanner(System.in); 
+            // Read dimensions
+            int rows = file.nextInt();
+            int cols = file.nextInt();
+
+            // removes leftover "\n"
+            file.nextLine();
+            // Create maze
+            // char[][] maze = new char[rows][cols];
+            maze= new Tile[rows][cols];
+            // read maze
+            for (int i = 0; i < rows; i++) {
+                String line = file.nextLine();
+
+                for (int j = 0; j < cols; j++) {
+                    char ch = line.charAt(j);
+                    
+                    if (ch == '#') {
+                        // Impassable wall
+                        maze[i][j] = new Tile(false); 
+                    } else if (ch == 'S') {
+                        //  is start
+                        playerRow = i;
+                        playerCol = j;
+                        maze[i][j] = new Tile(true, false);
+                    } else if (ch == 'G') {
+                        // is cheese
+                        maze[i][j] = new Tile(false, true);
+                    } else {
+                        // Default empty passable space
+                        maze[i][j] = new Tile();
+                    }
+                }
+            }
+
+            file.close();
+
+            System.out.println("Maze:");
+            // display maze
+            for (int i = 0; i < rows; i++) {
+                for (int j = 0; j < cols; j++) {
+                    if (i == playerRow && j == playerCol) {
+                        System.out.print('P'); // Print 'P' for Player position
+                    } else {
+                        System.out.print(maze[i][j].getChar());
+                    }
+
+                }
+                System.out.println();
+            }
+            
+            BFS();
+            // char move;
+            // while (true) {
+                
+            //     System.out.println("Move:");
+
+            //     move = scanner.next().charAt(0);
+
+            //     move(move);
+            //     // display maze
+            //     for (int i = 0; i < rows; i++) {
+            //         for (int j = 0; j < cols; j++) {
+            //             if (i == playerRow && j == playerCol) {
+            //                 System.out.print('P'); // Print 'P' for Player position
+            //             } else {
+            //                 System.out.print(maze[i][j].getChar());
+            //             }
+
+            //         }
+            //         System.out.println();
+            //     }
+            // }
+
+        } catch (FileNotFoundException e) {
+            System.out.println("File not found.");
+        }
+
+        
+    }
+}
