@@ -1,0 +1,41 @@
+.root {
+	-fx-font-size: 16px;
+	-fx-background-color: #ffffff;
+}
+
+.right-panel {
+    -fx-border-color: transparent transparent transparent lightgray;
+    -fx-border-width: 0 0 0 2;
+}
+
+#title {
+	-fx-font-weight: bold;
+	-fx-font-size: 26px;
+}
+
+#orLabel {
+	-fx-opacity: 0.5;
+}
+
+.roundedButton {
+	-fx-background-radius: 90px;
+	-fx-text-fill: #ffffff;
+	-fx-font-weight: bold;
+	-fx-border-width: 4px;
+	-fx-border-radius: 90px;
+}
+
+#loadMazeBtn {
+	-fx-background-color: #e5a342;
+	-fx-border-color: #fbc269;
+}
+
+#generateBtn {
+	-fx-background-color: #5469e9;
+	-fx-border-color: #6d83fd;
+}
+
+#solveBtn {
+	-fx-background-color: #d95441;
+	-fx-border-color: #ed6855;
+}
