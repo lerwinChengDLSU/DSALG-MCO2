@@ -10,6 +10,7 @@ public class DepthFirstSearch {
 	List<Tile> solution = new ArrayList<>();
 	List<List<Tile>> allSolutions = new ArrayList<>();
 	int numCols, numRows;
+	List<Move> path = new ArrayList<>();
 	
 	public DepthFirstSearch (int numRows, int numCols) {
 		this.numRows = numRows;
@@ -22,11 +23,15 @@ public class DepthFirstSearch {
 
 	        tile.setVisited(true);
 	        solution.add(tile);
+	        
+	        path.add(new Move(tile, Move.Type.FORWARD));
 
 	        if (tile.isCheese()) {
+	        	
+	        	path.add(new Move(tile, Move.Type.FOUND_CHEESE));
 	            allSolutions.add(new ArrayList<>(solution));
 	        } else {
-
+	        	
 	            if (inBounds(tile.getRow() - 1, tile.getCol())) {
 	            	dFSHelper(maze[tile.getRow() - 1][tile.getCol()]);
 	            }    
@@ -44,6 +49,8 @@ public class DepthFirstSearch {
 	            }       
 	        }
 
+	        path.add(new Move(tile, Move.Type.BACKTRACK));
+	        
 	        solution.remove(solution.size() - 1);
 	        tile.setVisited(false);
 	    }
