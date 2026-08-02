@@ -1,10 +1,11 @@
 .root {
 	-fx-font-size: 16px;
-	-fx-background-color: #ffffff;
+	-fx-background-color: #05bcff;
 }
 
 .right-panel {
-    -fx-border-color: transparent transparent transparent lightgray;
+	-fx-background-color: #ffffff;
+    -fx-border-color: transparent transparent transparent black;
     -fx-border-width: 0 0 0 2;
 }
 
@@ -38,4 +39,9 @@
 #solveBtn {
 	-fx-background-color: #d95441;
 	-fx-border-color: #ed6855;
+}
+
+#skipBtn {
+	-fx-background-color: #5469e9;
+	-fx-border-color: #6d83fd;
 }

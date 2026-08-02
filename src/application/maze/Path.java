@@ -4,9 +4,18 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Path {
-	private List<Move> path = new ArrayList<>();
 
-	public List<Move> getTraversal() {
-	    return path;
-	}
+    private List<Tile> tiles = new ArrayList<>();
+
+    public Path(List<Tile> tiles) {
+        this.tiles = new ArrayList<>(tiles);
+    }
+
+    public List<Tile> getTiles() {
+        return tiles;
+    }
+
+    public int getLength() {
+        return tiles.size() - 1;
+    }
 }

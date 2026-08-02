@@ -12,7 +12,7 @@ public class Main extends Application {
 	@Override
 	public void start(Stage stage) {
 		try {
-			Parent root = FXMLLoader.load(getClass().getResource("/resources/view/screen1.fxml"));
+			Parent root = FXMLLoader.load(getClass().getResource("/resources/view/MazeSolver.fxml"));
 			Scene scene = new Scene(root);
 			
 			scene.getStylesheets().add(getClass().getResource("/resources/css/style.css").toExternalForm());

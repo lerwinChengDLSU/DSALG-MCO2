@@ -15,6 +15,10 @@ public class Tile {
         this.isCheese = false;
         this.isStart = false;
     }
+    
+    public Tile(int row, int col) {
+    	this.position = new Position(row, col);
+    }
 
     public Tile(boolean isPassable) {
         this.isVisited = false;

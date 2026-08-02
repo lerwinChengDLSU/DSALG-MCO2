@@ -105,12 +105,10 @@ public class MazeGenerator {
 		{
 			// Random Maze
 			case 0:
-				System.out.println("RANDOM MAZE\n");
 				generateRandomMaze();
 				break;
 			// Perfect Maze (1 solution)
 			case 1:
-				System.out.println("PERFECT MAZE\n");
 				newMaze = backtrackAlgo(choice-1);
 				
 				newMaze[ratY][ratX] = 'S';
@@ -120,7 +118,6 @@ public class MazeGenerator {
 				break;
 			// Multiple Solution Maze (2+ solutions)
 			case 2:
-				System.out.println("MULTIPLE SOLUTION MAZE\n");
 				newMaze = backtrackAlgo(ratY, ratX, choice-1);
 				punctureMaze();
 				newMaze = copyMaze;
@@ -132,7 +129,6 @@ public class MazeGenerator {
 				break;
 			// Impossible Maze (0 solutions)
 			case 3:
-				System.out.println("IMPOSSIBLE MAZE\n");
 				newMaze = backtrackAlgo(ratY, ratX, choice-1);
 				blockMaze();
 				newMaze = copyMaze;
@@ -153,12 +149,10 @@ public class MazeGenerator {
 		{
 			// Random Maze
 			case 0:
-				System.out.println("RANDOM MAZE\n");
 				generateRandomMaze();
 				break;
 			// Perfect Maze (1 solution)
 			case 1:
-				System.out.println("PERFECT MAZE\n");
 				newMaze = backtrackAlgo(choice-1);
 				
 				newMaze[ratY][ratX] = 'S';
@@ -168,7 +162,6 @@ public class MazeGenerator {
 				break;
 			// Multiple Solution Maze (2+ solutions)
 			case 2:
-				System.out.println("MULTIPLE SOLUTION MAZE\n");
 				newMaze = backtrackAlgo(ratY, ratX, choice-1);
 				punctureMaze();
 				newMaze = copyMaze;
@@ -180,7 +173,6 @@ public class MazeGenerator {
 				break;
 			// Impossible Maze (0 solutions)
 			case 3:
-				System.out.println("IMPOSSIBLE MAZE\n");
 				newMaze = backtrackAlgo(ratY, ratX, choice-1);
 				blockMaze();
 				newMaze = copyMaze;

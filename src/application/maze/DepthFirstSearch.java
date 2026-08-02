@@ -5,12 +5,16 @@ import java.util.List;
 
 public class DepthFirstSearch {
 
+	
+	int numCols, numRows;
+	int shortestLength = Integer.MAX_VALUE;
+	boolean shortestOnly = false;
+	Path shortestPath = null;
 	Tile[][] maze;
 	Position active;
 	List<Tile> solution = new ArrayList<>();
-	List<List<Tile>> allSolutions = new ArrayList<>();
-	int numCols, numRows;
-	List<Move> path = new ArrayList<>();
+	List<Path> allSolutions = new ArrayList<>();
+	List<Tile> path = new ArrayList<>();
 	
 	public DepthFirstSearch (int numRows, int numCols) {
 		this.numRows = numRows;
@@ -20,39 +24,44 @@ public class DepthFirstSearch {
 	public void dFSHelper(Tile tile) {
 
 	    if (tile.isPassable() && !tile.isVisited()) {
+	    	if (solution.size() < shortestLength || !shortestOnly) {
+	    		tile.setVisited(true);
+		        solution.add(tile);
+		        
+		        path.add(tile);
 
-	        tile.setVisited(true);
-	        solution.add(tile);
-	        
-	        path.add(new Move(tile, Move.Type.FORWARD));
+		        if (tile.isCheese()) {
+		        	if (shortestOnly) {
+		        		shortestLength = solution.size();
+		                shortestPath = new Path(solution);
+		        	}
+		        	else {
+		        		allSolutions.add(new Path(solution));
+		        	}
+		        	path.add(tile);
+		        } else {
+		            if (inBounds(tile.getRow() - 1, tile.getCol())) {
+		            	dFSHelper(maze[tile.getRow() - 1][tile.getCol()]);
+		            }    
+		            
+		            if (inBounds(tile.getRow() + 1, tile.getCol())) {
+		            	dFSHelper(maze[tile.getRow() + 1][tile.getCol()]);
+		            }   
+		            
+		            if (inBounds(tile.getRow(), tile.getCol() - 1)) {
+		            	dFSHelper(maze[tile.getRow()][tile.getCol() - 1]);
+		            }
+		                
+		            if (inBounds(tile.getRow(), tile.getCol() + 1)) {
+		            	dFSHelper(maze[tile.getRow()][tile.getCol() + 1]);
+		            }       
+		        }
 
-	        if (tile.isCheese()) {
-	        	
-	        	path.add(new Move(tile, Move.Type.FOUND_CHEESE));
-	            allSolutions.add(new ArrayList<>(solution));
-	        } else {
-	        	
-	            if (inBounds(tile.getRow() - 1, tile.getCol())) {
-	            	dFSHelper(maze[tile.getRow() - 1][tile.getCol()]);
-	            }    
-	            
-	            if (inBounds(tile.getRow() + 1, tile.getCol())) {
-	            	dFSHelper(maze[tile.getRow() + 1][tile.getCol()]);
-	            }   
-	            
-	            if (inBounds(tile.getRow(), tile.getCol() - 1)) {
-	            	dFSHelper(maze[tile.getRow()][tile.getCol() - 1]);
-	            }
-	                
-	            if (inBounds(tile.getRow(), tile.getCol() + 1)) {
-	            	dFSHelper(maze[tile.getRow()][tile.getCol() + 1]);
-	            }       
-	        }
-
-	        path.add(new Move(tile, Move.Type.BACKTRACK));
-	        
-	        solution.remove(solution.size() - 1);
-	        tile.setVisited(false);
+		        path.add(tile);
+		        
+		        solution.remove(solution.size() - 1);
+		        tile.setVisited(false);
+	    	}
 	    }
 	}
 	
@@ -63,5 +72,25 @@ public class DepthFirstSearch {
 		else {
 			return false;
 		}
+	}
+	
+	public List<Tile>getPath() {
+		return path;
+	}
+	
+	public List<Path> getAllSolutions() {
+	    return allSolutions;
+	}
+	
+	public Path getShortestOnly() {
+	    return shortestPath;
+	}
+	
+	public void setMaze(Tile[][] maze) {
+		this.maze = maze;
+	}
+	
+	public void setShortestOnly(boolean bool) {
+		shortestOnly = bool;
 	}
 }
